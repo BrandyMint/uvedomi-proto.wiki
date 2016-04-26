@@ -1,28 +1,26 @@
 ```graphql
-get_channels() {
+channels() {
   id,
   title,
   private
 }
 # GET /channels
 
-get_subscribed_channels(uuid) {
+subscribed_channels(uuid: 123456) {
   id,
   title,
   private
 }
 # GET /subscribed_channels?uuid=123456
 
-autocomplete(query) {
-  channels {
-    id,
-    title,
-    private
-  }
+autocomplete_channels(query: "kiiiosk") {
+  id,
+  title,
+  private
 }
 # GET /channels/autocomplete?query=kiiiosk
 
-get_channel(id, password, uuid) {
+channel(id: 1, password: 123, uuid: 123456) {
   id,
   title,
   private,
@@ -33,14 +31,14 @@ get_channel(id, password, uuid) {
 }
 # GET /channels/:id?password=123&uuid=123456
 
-create_subscription(id, password, uuid) {
+create_subscription(id: 1, password: 123, uuid: 123456) {
   subscriptions {
     id
   }
 }
 # POST /channels/:id/subscribe?password=123&uuid=123456
 
-delete_subscription(id, uuid) {
+delete_subscription(id: 1, uuid: 123456) {
   subscriptions {
     id
   }
