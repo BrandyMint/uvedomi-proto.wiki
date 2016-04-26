@@ -31,16 +31,16 @@ channel(id: 1, password: 123, uuid: 123456) {
 }
 # GET /channels/:id?password=123&uuid=123456
 
-create_subscription(id: 1, password: 123, uuid: 123456) {
+create_subscription(channel_id: 1, password: 123, uuid: 123456) {
   subscriptions {
-    id
+    channel_id
   }
 }
 # POST /channels/:id/subscribe?password=123&uuid=123456
 
-delete_subscription(id: 1, uuid: 123456) {
+delete_subscription(channel_id: 1, uuid: 123456) {
   subscriptions {
-    id
+    channel_id
   }
 }
 # DELETE /channels/:id/unsubscribe?uuid=123456
