@@ -26,7 +26,8 @@ channel(id: 1, password: 123, uuid: 123456) {
   private,
   messages {
     id,
-    text
+    text,
+    created_at
   }
 }
 # GET /channels/:id?password=123&uuid=123456
