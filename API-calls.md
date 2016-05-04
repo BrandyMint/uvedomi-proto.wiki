@@ -1,28 +1,22 @@
 ```graphql
-channels() {
+channels(query: "kiiiosk") {
   id,
   title,
   private
 }
-# GET /channels
+# GET /:device/channels
+# GET /:device/channels/autocomplete?query=kiiiosk
 
-subscribed_channels(uuid: 123456) {
+subscribed_channels(udid: 123456, access_token: 123456) {
   id,
   title,
   private
 }
-# GET /subscribed_channels?uuid=123456
-# 404 UUID not found
+# GET /:device/subscribed_channels/ios?udid=123456&access_token=123456
+# 404 UDID/ANDROID_ID not found
+# 401 Access token invalid
 
-autocomplete_channels(query: "kiiiosk", uuid: 123456) {
-  id,
-  title,
-  private
-}
-# GET /channels/autocomplete?query=kiiiosk
-# 404 UUID not found
-
-channel(id: 1, password: 123, uuid: 123456) {
+channel(id: 1, password: 123, udid: 123456) {
   id,
   title,
   private,
@@ -32,26 +26,29 @@ channel(id: 1, password: 123, uuid: 123456) {
     created_at
   }
 }
-# GET /channels/:id?password=123&uuid=123456
-# 401 Password invalid
+# GET /:device/channels/:id?password=123&udid=123456
 # 404 Channel not found
-# 404 UUID not found
+# 401 Password invalid
+# 404 UDID/ANDROID_ID not found
 
-create_subscription(channel_id: 1, password: 123, uuid: 123456) {
+create_subscription(channel_id: 1, password: 123, udid: 123456, access_token: 123) {
   subscriptions {
     channel_id
   }
 }
-# POST /channels/:id/subscribe?password=123&uuid=123456
-# 401 Password invalid
+# POST /:device/channels/:id/subscribe?password=123&udid=123456
 # 404 Channel not found
-# 404 UUID not found
+# 401 Password invalid
+# 404 UDID/ANDROID_ID not found
+# 401 Access token invalid
 
-delete_subscription(channel_id: 1, uuid: 123456) {
+delete_subscription(channel_id: 1, udid: 123456, access_token: 123) {
   subscriptions {
     channel_id
   }
 }
-# DELETE /channels/:id/unsubscribe?uuid=123456
-# 404 UUID not found
+# DELETE /:device/channels/:id/unsubscribe?udid=123456
+# 404 Channel not found
+# 404 UDID/ANDROID_ID not found
+# 401 Access token invalid
 ```
