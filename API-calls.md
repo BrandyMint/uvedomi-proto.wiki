@@ -12,13 +12,15 @@ subscribed_channels(uuid: 123456) {
   private
 }
 # GET /subscribed_channels?uuid=123456
+# 404 UUID not found
 
-autocomplete_channels(query: "kiiiosk") {
+autocomplete_channels(query: "kiiiosk", uuid: 123456) {
   id,
   title,
   private
 }
 # GET /channels/autocomplete?query=kiiiosk
+# 404 UUID not found
 
 channel(id: 1, password: 123, uuid: 123456) {
   id,
@@ -31,6 +33,9 @@ channel(id: 1, password: 123, uuid: 123456) {
   }
 }
 # GET /channels/:id?password=123&uuid=123456
+# 401 Password invalid
+# 404 Channel not found
+# 404 UUID not found
 
 create_subscription(channel_id: 1, password: 123, uuid: 123456) {
   subscriptions {
@@ -38,6 +43,8 @@ create_subscription(channel_id: 1, password: 123, uuid: 123456) {
   }
 }
 # POST /channels/:id/subscribe?password=123&uuid=123456
+# 401 Password invalid
+# 404 Channel not found
 
 delete_subscription(channel_id: 1, uuid: 123456) {
   subscriptions {
@@ -45,4 +52,5 @@ delete_subscription(channel_id: 1, uuid: 123456) {
   }
 }
 # DELETE /channels/:id/unsubscribe?uuid=123456
+# 404 UUID not found
 ```
