@@ -1,4 +1,7 @@
 ```graphql
+# POST /devices/:device/?token=123
+# DELETE /devices/:device/?token=123
+
 channels(query: "kiiiosk") {
   id,
   title,
