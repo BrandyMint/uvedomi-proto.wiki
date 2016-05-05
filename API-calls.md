@@ -4,51 +4,51 @@ channels(query: "kiiiosk") {
   title,
   private
 }
-# GET /:device/channels
-# GET /:device/channels/autocomplete?query=kiiiosk
+# GET /channels
+# GET /channels/autocomplete?query=kiiiosk
 
-subscribed_channels(udid: 123456, access_token: 123456) {
+subscribed_channels(udid: 123456, token: 123) {
   id,
   title,
   private
 }
-# GET /:device/subscribed_channels/ios?udid=123456&access_token=123456
-# 404 UDID/ANDROID_ID not found
-# 401 Access token invalid
+# GET /subscribed_channels/:device/?udid=123456&token=123
+# 400 No token
+# 400 No UDID/ANDROID_ID
 
-channel(id: 1, password: 123, udid: 123456) {
-  id,
-  title,
-  private,
-  messages {
-    id,
-    text,
-    created_at
-  }
-}
-# GET /:device/channels/:id?password=123&udid=123456
+# channel(id: 1, password: 123, udid: 123456) {
+#   id,
+#   title,
+#   private,
+#   messages {
+#     id,
+#     text,
+#     created_at
+#   }
+# }
+# GET /channels/:device/:id?password=123&udid=123456
 # 404 Channel not found
 # 401 Password invalid
-# 404 UDID/ANDROID_ID not found
+# 400 No UDID/ANDROID_ID
 
-create_subscription(channel_id: 1, password: 123, udid: 123456, access_token: 123) {
+create_subscription(channel_id: 1, password: 123, token: 123, udid: 123456) {
   subscriptions {
     channel_id
   }
 }
-# POST /:device/channels/:id/subscribe?password=123&udid=123456
+# POST /channels/:device/:id/?password=123&udid=123456
 # 404 Channel not found
 # 401 Password invalid
-# 404 UDID/ANDROID_ID not found
-# 401 Access token invalid
+# 400 No token
+# 400 No UDID/ANDROID_ID
 
-delete_subscription(channel_id: 1, udid: 123456, access_token: 123) {
+delete_subscription(channel_id: 1, token: 123, udid: 123456) {
   subscriptions {
     channel_id
   }
 }
-# DELETE /:device/channels/:id/unsubscribe?udid=123456
+# DELETE /channels/:device/:id/?udid=123456
 # 404 Channel not found
-# 404 UDID/ANDROID_ID not found
-# 401 Access token invalid
+# 400 No token
+# 400 No UDID/ANDROID_ID
 ```
