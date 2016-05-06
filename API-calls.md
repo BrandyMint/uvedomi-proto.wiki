@@ -16,16 +16,16 @@ subscribed_channels(udid: 123456, token: 123) {
 # 400 No token
 # 400 No UDID/ANDROID_ID
 
-# channel(id: 1, password: 123, udid: 123456) {
-#   id,
-#   title,
-#   private,
-#   messages {
-#     id,
-#     text,
-#     created_at
-#   }
-# }
+channel(id: 1, password: 123, udid: 123456) {
+  id,
+  title,
+  private,
+  messages {
+    id,
+    text,
+    created_at
+  }
+}
 # GET /channels/:device/:id?password=123&udid=123456
 # 404 Channel not found
 # 401 Password invalid
